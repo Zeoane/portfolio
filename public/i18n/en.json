@@ -21,7 +21,7 @@
   "whyMe": {
     "title": "Why me",
     "locationPrefix": "I am located",
-    "locationText": "in Munich",
+    "locationText": "in\u00a0Munich",
     "text1": "I focus on building and understanding software that works reliably in everyday practice. With many years of operational management experience in healthcare and senior care facilities as well as technical customer support, I know firsthand where friction occurs when systems are unclear or workflows break down.",
     "text2": "I work in a structured way, analyze issues methodically, and stay on a problem independently until it is properly resolved.",
     "button": "Let's talk"

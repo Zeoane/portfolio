@@ -4,9 +4,9 @@
 // (1440 x 900: 91px Luft oben, Bühne 1214 x 705, Menüleiste 104px).
 // --u ist "ein Figma-Pixel": so groß, dass die Bühne in Breite UND Höhe passt.
 // Foto, Name, Abstände und Pfeil wachsen und schrumpfen dadurch gemeinsam.
-// Der Hero ist immer 100vh hoch (DA-Checkliste). Querformat: Bühne sitzt unten
-// auf der Menüleiste. Hohe Fenster (schmaler als 13:10, z. B. Tablet hochkant):
-// Name oben, Foto groß darunter, siehe "Hohe Fenster" am Ende der Datei.
+// Der Hero ist immer 100vh hoch (DA-Checkliste). Ab 601px stehen Foto, Form und
+// Name immer nebeneinander und skalieren gemeinsam, ihre Abstände bleiben
+// dadurch beim Verkleinern stabil im Figma-Verhältnis.
 .hero {
   --u: min(100vw / 1440, (100svh - 104px) / 796, 1.6px);
 
@@ -236,52 +236,21 @@
   grid-column: 4;
   align-self: start;
   margin-top: calc(68 * var(--u));
+  // Icons (Figma 30px, 16px Abstand) skalieren mit der Bühne, damit sie in
+  // jedem Format in ihrer Spalte bleiben und nicht in den Namen laufen
+  gap: calc(16 * var(--u));
+
+  ::ng-deep a {
+    width: calc(30 * var(--u));
+    height: calc(30 * var(--u));
+  }
+
+  ::ng-deep img {
+    width: 100%;
+    height: 100%;
+  }
 
   @include mobile {
     display: none;
-  }
-}
-
-// ---------- Hohe Fenster (601px+, schmaler als 13:10) ----------
-// Nebeneinander bliebe hier viel leere Fläche über dem Foto. Deshalb stehen
-// Logo, Name und Pfeil oben, das Foto groß darunter auf der Menüleiste.
-@media (min-width: 601px) and (max-aspect-ratio: 13 / 10) {
-  .hero {
-    --u: min(100vw / 900, (100svh - 104px) / 1150, 1.6px);
-  }
-
-  .stage {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    height: auto;
-    min-height: 0;
-    margin: 0;
-    padding-top: calc(60 * var(--u));
-  }
-
-  .intro {
-    order: -1;
-    padding: 0;
-  }
-
-  .scroll-down {
-    margin-top: calc(40 * var(--u));
-  }
-
-  .portrait {
-    align-self: center;
-    margin-top: auto;
-    width: calc(535 * var(--u));
-    height: calc(683 * var(--u));
-  }
-
-  .social {
-    position: absolute;
-    top: calc(60 * var(--u));
-    right: 32px;
-    margin: 0;
   }
 }

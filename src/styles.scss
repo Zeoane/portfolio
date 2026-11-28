@@ -20,6 +20,23 @@
 
 html {
   scroll-behavior: smooth;
+  // Scrollbalken überall ausblenden: gescrollt wird per Mausrad, Touchpad
+  // oder Wischen. Seitlich wird nie gescrollt, Überstände werden abgeschnitten.
+  overflow-x: clip;
+  scrollbar-width: none; // Firefox
+}
+
+body {
+  overflow-x: clip;
+}
+
+// Chrome, Edge, Safari
+*::-webkit-scrollbar {
+  display: none;
+}
+
+* {
+  scrollbar-width: none;
 }
 
 body {

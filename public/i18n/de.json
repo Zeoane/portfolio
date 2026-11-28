@@ -20,8 +20,8 @@
   },
   "whyMe": {
     "title": "Warum ich",
-    "locationPrefix": "Ich wohne",
-    "locationText": "in München",
+    "locationPrefix": "Ich lebe und arbeite",
+    "locationText": "in\u00a0München",
     "text1": "Ich entwickle und verstehe Software gerne von Grund auf – mit dem Anspruch, dass sie im Alltag zuverlässig funktioniert. Durch meine langjährige Erfahrung in der Betriebsleitung von Gesundheits- und Pflegeeinrichtungen sowie im technischen Kundensupport weiß ich genau, wo es in der Praxis hakt, wenn Systeme unübersichtlich sind oder Prozesse stocken.",
     "text2": "Ich arbeite strukturiert, gehe Fehlern analytisch auf den Grund und bleibe eigenständig dran, bis eine saubere Lösung steht.",
     "button": "Lassen Sie uns reden"
