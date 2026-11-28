@@ -254,3 +254,50 @@
     display: none;
   }
 }
+
+// ---------- Hochformat (Tablet hochkant, 601px+) ----------
+// Nebeneinander würde die Bühne hier nur einen Teil der Höhe füllen. Darum
+// stehen Logo, Name und Pfeil über dem Foto, mit festen Abständen im
+// Figma-Verhältnis. Die Gruppe ist so groß, dass sie die 100vh ausfüllt.
+// Höhe der Gruppe in Figma-Pixeln: 60 + 78 + 37 + 106 + 11 + 48 + 40 + 89 + 40 + 683 = 1192
+@media (min-width: 601px) and (orientation: portrait) {
+  .hero {
+    --u: min(100vw / 900, (100svh - 104px) / 1192, 1.6px);
+  }
+
+  .stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding-top: calc(60 * var(--u));
+  }
+
+  .intro {
+    order: -1;
+    padding: 0;
+  }
+
+  .scroll-down {
+    margin-top: calc(40 * var(--u));
+  }
+
+  .portrait {
+    align-self: center;
+    width: calc(535 * var(--u));
+    height: calc(683 * var(--u));
+    margin-top: calc(40 * var(--u));
+  }
+
+  .social {
+    position: absolute;
+    top: calc(60 * var(--u));
+    right: 32px;
+    margin: 0;
+  }
+}
