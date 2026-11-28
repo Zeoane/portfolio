@@ -47,9 +47,9 @@
     "screenshotMissing": "Screenshot coming soon",
     "dabubble": {
       "duration": "4 weeks",
-      "about": "DABubble is a messenger inspired by Slack. Teams chat in channels, via direct messages and in threads, all in real time.",
-      "organisation": "I split the interface into reusable Angular components and bundled the data logic in services. Clear names and short functions keep the code easy to read for other developers too.",
-      "teamwork": "I built DABubble on my own, but organised it like a team project: every feature was developed in its own branch and merged into the main branch via pull request on GitHub, more than 40 pull requests in total. I worked in the feedback from my mentor review in separate fix branches."
+      "about": "DABubble is a Slack-inspired messenger built for real-time team communication—bringing together channels, direct messages, and threads in one place.",
+      "organisation": "To keep the application clean and maintainable, the interface is broken down into reusable Angular components while data logic is centralized in services. Descriptive naming and concise functions make the codebase easy for other developers to read and follow.",
+      "teamwork": "Built as a solo project, DABubble was still structured like a collaborative team workflow: every feature was developed in its own branch and merged into the main branch via GitHub pull requests—more than 40 in total. Feedback from mentor reviews was addressed systematically in dedicated fix branches."
     },
     "join": {
       "duration": "5 weeks",
