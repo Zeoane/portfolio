@@ -53,9 +53,9 @@
     },
     "join": {
       "duration": "5 Wochen",
-      "about": "Der Join Issue Collector ist ein Kanban-Board mit E-Mail-Automatisierung. Wer eine E-Mail an Join schreibt, bekommt über einen n8n-Workflow automatisch eine Aufgabe in einer eigenen Spalte auf dem Board, die ein Moderator dann weiterbearbeitet. Als Gast lassen sich bis zu 10 Anfragen pro Tag stellen, mit Konto kann man Aufgaben anlegen, bearbeiten und per Drag & Drop verschieben.",
-      "organisation": "Funktionen sind in eigene Dateien nach Bereichen getrennt (Board, Kontakte, Dashboard). Daten liegen in Firebase, sodass Änderungen sofort für alle sichtbar sind.",
-      "teamwork": "Das ursprüngliche Join haben wir zu dritt gebaut und die Aufgaben über ein Trello-Board verteilt. Den Issue Collector mit der n8n-Automatisierung habe ich darauf aufbauend allein entwickelt und so dokumentiert, dass andere ihn nachvollziehen und selbst einrichten können."
+      "about": "Der Join Issue Collector verbindet ein klassisches Kanban-Board mit smarter E-Mail-Automatisierung. Eingehende E-Mails an Join erzeugen über einen n8n-Workflow automatisch eine Aufgabe in einer eigenen Board-Spalte, wo ein Moderator sie direkt weiterbearbeiten kann. Gäste können bis zu 10 Anfragen pro Tag einreichen, während registrierte Nutzer Aufgaben anlegen, bearbeiten und bequem per Drag & Drop verwalten.",
+      "organisation": "Für eine klare Struktur sind die Funktionen sauber nach Bereichen (Board, Kontakte, Dashboard) in eigene Dateien aufgeteilt. Alle Daten werden in Firebase gespeichert, sodass Änderungen in Echtzeit für alle Beteiligten sichtbar sind.",
+      "teamwork": "Entstanden ist die Basis von Join in einem vierköpfigen Team, das seine Aufgaben gemeinsam über ein Trello-Board koordiniert hat. Auf dieser Grundlage wurde der Issue Collector inklusive n8n-Automatisierung eigenständig weiterentwickelt und so dokumentiert, dass andere ihn leicht nachvollziehen und selbst einrichten können."
     },
     "cuisine": {
       "duration": "3 Wochen",

@@ -53,9 +53,9 @@
     },
     "join": {
       "duration": "5 weeks",
-      "about": "The Join Issue Collector is a Kanban board with email automation. Anyone who sends an email to Join automatically gets a task in a dedicated board column via an n8n workflow, which a moderator then takes further. Guests can submit up to 10 requests per day, and with an account you can create, edit and drag and drop tasks.",
-      "organisation": "Features are split into separate files by area (board, contacts, dashboard). Data is stored in Firebase, so changes are visible to everyone instantly.",
-      "teamwork": "We built the original Join as a team of three and split the tasks on a Trello board. Building on it, I developed the Issue Collector with the n8n automation on my own and documented it so others can understand it and set it up themselves."
+      "about": "Join Issue Collector combines a Kanban board with smart email automation. Incoming emails trigger an n8n workflow that automatically creates a task in a dedicated board column, ready for a moderator to review and process. Guests can submit up to 10 requests per day, while registered users can create, edit, and organize tasks via drag and drop.",
+      "organisation": "To keep the codebase clean and easy to navigate, features are separated into dedicated files by module (Board, Contacts, Dashboard). All data is stored in Firebase, ensuring updates appear immediately for every user.",
+      "teamwork": "Developed originally as a four-person team project coordinated through a Trello board, Join laid the foundation for this extension. Building on that base, the Issue Collector and its n8n automation were implemented independently and documented clearly so others can follow the setup and deploy it themselves."
     },
     "cuisine": {
       "duration": "3 weeks",
