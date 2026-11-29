@@ -1,11 +1,12 @@
 import { Component, computed, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { PROJECTS } from '../../../data/projects';
 import { SKILLS, TECH_NAMES } from '../../../data/skills';
 
 @Component({
   selector: 'app-projects',
-  imports: [TranslatePipe],
+  imports: [RouterLink, TranslatePipe],
   templateUrl: './projects.html',
   styleUrl: './projects.scss',
 })

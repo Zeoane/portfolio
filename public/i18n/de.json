@@ -127,6 +127,10 @@
     "privacy": "Datenschutz",
     "legalNav": "Rechtliches"
   },
+  "comingSoon": {
+    "title": "Bald verfügbar",
+    "back": "Zurück zu den Projekten"
+  },
   "legal": {
     "title": "Impressum",
     "back": "Zurück zur Startseite"

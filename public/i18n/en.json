@@ -127,6 +127,10 @@
     "privacy": "Privacy policy",
     "legalNav": "Legal"
   },
+  "comingSoon": {
+    "title": "Coming soon",
+    "back": "Back to projects"
+  },
   "legal": {
     "title": "Legal notice",
     "back": "Back to home page"

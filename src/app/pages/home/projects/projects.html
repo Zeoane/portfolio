@@ -86,7 +86,8 @@
             <a class="btn btn-secondary" [href]="project.githubUrl" target="_blank" rel="noopener noreferrer">{{ 'projects.github' | translate }}</a>
           }
           @if (!project.liveUrl && !project.githubUrl) {
-            <p class="links-soon">{{ 'projects.linksSoon' | translate }}</p>
+            <a class="btn btn-primary" routerLink="/in-arbeit">{{ 'projects.liveTest' | translate }}</a>
+            <a class="btn btn-secondary" routerLink="/in-arbeit">{{ 'projects.github' | translate }}</a>
           }
         </div>
       </div>

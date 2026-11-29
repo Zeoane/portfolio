@@ -1,0 +1,45 @@
+@use 'tokens' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 214px);
+}
+
+.coming-soon {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 72px 32px 120px;
+  background: $color-dark;
+  color: $color-blue;
+  font-family: $font-text;
+  text-align: center;
+
+  @include mobile {
+    gap: 24px;
+    padding: 48px 16px 80px;
+  }
+}
+
+h1 {
+  font-size: $fs-h2;
+  color: $color-blue;
+
+  @include mobile {
+    font-size: 32px;
+  }
+}
+
+p {
+  max-width: 640px;
+  font-size: 22px;
+  line-height: 1.4;
+
+  @include mobile {
+    font-size: 18px;
+  }
+}
