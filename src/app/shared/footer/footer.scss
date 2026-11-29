@@ -38,8 +38,6 @@
     order: 3;
     flex-direction: row;
     justify-content: center;
-    // DE und EN in einer Zeile, gleiche Schriftgröße; auf sehr schmalen
-    // Handys schrumpfen Schrift und Abstände leicht mit
     gap: clamp(10px, 4vw, 16px);
     font-size: clamp(11px, 3.5vw, 14px);
     white-space: nowrap;

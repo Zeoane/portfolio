@@ -5,11 +5,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageService } from '../../language.service';
 import { Logo } from '../logo/logo';
 
-/**
- * Menüleiste.
- * Desktop: blaue Leiste mit Logo, Navigation und DE/EN-Schalter (auf der Startseite unten im Hero).
- * Mobile: Logo und Burger-Button oben, Menü als blaue Blase.
- */
+/** Menu bar with navigation and language switch. */
 @Component({
   selector: 'app-header',
   imports: [NgTemplateOutlet, RouterLink, TranslatePipe, Logo],
@@ -28,16 +24,16 @@ export class Header {
     { fragment: 'contact', label: 'nav.contact' },
   ];
 
-  /** Abschnitt, der gerade sichtbar ist (Figma: Menüpunkt "active") */
+  /** Section currently in view. */
   protected readonly activeFragment = signal<string | null>(null);
 
   constructor() {
-    // Nach jedem Seitenwechsel neu prüfen (z. B. zurück vom Impressum)
     inject(Router).events.subscribe((event) => {
       if (event instanceof NavigationEnd) setTimeout(() => this.updateActive());
     });
   }
 
+  /** Highlights the nav item of the section in view. */
   protected updateActive(): void {
     const line = window.innerHeight * 0.4;
     let current: string | null = null;
@@ -48,10 +44,12 @@ export class Header {
     this.activeFragment.set(current);
   }
 
+  /** Opens or closes the mobile menu. */
   protected toggleMenu(): void {
     this.menuOpen.update((open) => !open);
   }
 
+  /** Closes the mobile menu. */
   protected closeMenu(): void {
     this.menuOpen.set(false);
   }

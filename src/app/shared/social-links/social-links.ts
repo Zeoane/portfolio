@@ -3,7 +3,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LINKS } from '../../data/links';
 
-/** E-Mail, GitHub und LinkedIn als runde Icons. */
+/** Email, GitHub and LinkedIn icon links. */
 @Component({
   selector: 'app-social-links',
   imports: [NgTemplateOutlet, TranslatePipe],
@@ -14,16 +14,17 @@ import { LINKS } from '../../data/links';
 export class SocialLinks {
   readonly vertical = input(false);
   readonly variant = input<'light' | 'dark'>('light');
-  /** Reihenfolge im Hero: E-Mail, GitHub, LinkedIn. Im Footer: GitHub, E-Mail, LinkedIn. */
+  /** Icon order for hero or footer. */
   readonly order = input<'hero' | 'footer'>('hero');
   protected readonly links = LINKS;
 
-  /** Icon-Datei, z. B. icons/github.svg oder icons/github-dark-hover.svg */
+  /** Returns the icon path for the variant and hover state. */
   protected icon(name: string, hover = false): string {
     const dark = this.variant() === 'dark' ? '-dark' : '';
     return `icons/${name}${dark}${hover ? '-hover' : ''}.svg`;
   }
 
+  /** Returns the link target for an icon. */
   protected href(name: string): string {
     if (name === 'email') return 'mailto:' + this.links.email;
     return name === 'github' ? this.links.github : this.links.linkedin;

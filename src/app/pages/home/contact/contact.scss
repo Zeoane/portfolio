@@ -13,7 +13,6 @@
   }
 }
 
-// ---------- Überschrift mit Pfeil nach oben ----------
 .head {
   position: relative;
   text-align: center;
@@ -30,8 +29,6 @@
 
 .arrow-up {
   display: block;
-  // Rahmen per CSS statt im SVG: CSS-Rahmen rastet auf ganze Bildschirmpixel ein,
-  // dadurch wirken die geraden Seiten nicht mehr heller/verwaschen.
   position: relative;
   width: 38px;
   height: 89px;
@@ -52,7 +49,6 @@
 
   transition: background-color 0.2s ease;
 
-  // Figma: Hover = leichte Creme-Fläche im Pfeil
   &:hover {
     background: rgba($color-creme, 0.12);
   }
@@ -63,7 +59,6 @@
   top: -8px;
   right: -98px;
 
-  // erst ab 1240px ist rechts genug Platz für den Pfeil neben dem Inhalt
   @media (max-width: 1240px) {
     right: 0;
   }
@@ -83,7 +78,6 @@
   }
 }
 
-// ---------- Einleitung und E-Mail ----------
 .intro {
   display: flex;
   justify-content: space-between;
@@ -131,7 +125,6 @@
     word-break: break-all;
   }
 
-  // Figma: Hover = Text und Icon blau, Icon gefüllt
   &:hover {
     color: $color-blue;
 
@@ -167,268 +160,5 @@
     font-size: 20px;
     color: $color-blue;
     text-align: center;
-  }
-}
-
-// ---------- Formular ----------
-.form {
-  display: flex;
-  flex-direction: column;
-  margin-top: 56px;
-
-  @include mobile {
-    margin-top: 24px;
-  }
-}
-
-.row {
-  display: flex;
-  gap: 21px;
-
-  @include mobile {
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .field {
-    flex: 1;
-  }
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-
-  label {
-    padding-left: 27px;
-    margin-bottom: 4px;
-    font-size: 14px;
-    color: $color-blue;
-
-    @include mobile {
-      // Mobile zeigt den Platzhalter im Feld statt der Beschriftung darüber
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
-  }
-}
-
-input[type='text'],
-input[type='email'],
-textarea {
-  width: 100%;
-  height: 60px;
-  padding: 18px 27px 16px;
-  border: 1px solid $color-blue;
-  border-radius: 30px;
-  background: transparent;
-  color: $color-creme;
-  font-family: $font-text;
-  font-size: 18px;
-  line-height: $line-height;
-  outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-
-  @include mobile {
-    height: 52px;
-    font-size: 16px;
-  }
-
-  &::placeholder {
-    // Desktop: Beschriftung steht über dem Feld, Platzhalter erst beim Fokus
-    color: transparent;
-    transition: color 0.2s ease;
-
-    @include mobile {
-      color: rgba($color-creme, 0.5);
-    }
-  }
-
-  &:focus::placeholder {
-    color: rgba($color-creme, 0.5);
-  }
-
-  // Figma "click": Feld wird leicht blau hinterlegt
-  &:focus {
-    background: rgba($color-blue, 0.12);
-  }
-
-  &.invalid {
-    border-color: $color-error;
-  }
-
-  &:not(textarea) {
-    padding-right: 56px;
-  }
-
-  // Autofill vom Browser: Farben des Designs behalten (DA-Checkliste)
-  &:-webkit-autofill,
-  &:-webkit-autofill:hover,
-  &:-webkit-autofill:focus {
-    -webkit-text-fill-color: $color-creme;
-    caret-color: $color-creme;
-    box-shadow: 0 0 0 1000px $color-dark inset;
-    transition: background-color 9999s ease-in-out 0s;
-  }
-}
-
-textarea {
-  height: 146px;
-  resize: vertical;
-  min-height: 100px;
-
-  @include mobile {
-    height: 196px;
-  }
-}
-
-// Haken bei gültiger Eingabe (Figma "done")
-.input-wrap {
-  position: relative;
-
-  .done {
-    position: absolute;
-    top: 50%;
-    right: 18px;
-    transform: translateY(-50%);
-    pointer-events: none;
-  }
-
-  textarea + .done {
-    top: 18px;
-    transform: none;
-  }
-}
-
-// Fester Platz für Fehlermeldungen, damit nichts verrutscht
-.error {
-  min-height: 20px;
-  padding: 2px 0 0 27px;
-  font-size: 14px;
-  color: $color-error;
-
-  @include mobile {
-    padding-left: 16px;
-    font-size: 12px;
-  }
-}
-
-// ---------- Checkbox Datenschutz ----------
-.privacy {
-  margin-top: 4px;
-
-  .error {
-    padding-left: 36px;
-  }
-}
-
-.checkbox {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 14px;
-  cursor: pointer;
-
-  input {
-    position: absolute;
-    opacity: 0;
-    width: 1px;
-    height: 1px;
-  }
-
-  .box {
-    flex-shrink: 0;
-    width: 24px;
-    height: 24px;
-    background: url('/icons/checkbox-default.svg') center / contain no-repeat;
-  }
-
-  &:hover .box {
-    background-image: url('/icons/checkbox-hover.svg');
-  }
-
-  input.invalid + .box {
-    background-image: url('/icons/checkbox-error.svg');
-  }
-
-  input:checked + .box {
-    background-image: url('/icons/checkbox-checked.svg');
-  }
-
-  input:focus-visible + .box {
-    outline: 2px solid $color-creme;
-    outline-offset: 2px;
-    border-radius: 50%;
-  }
-
-  a {
-    color: $color-blue;
-    transition: color 0.2s ease;
-
-    // Figma: Link wird beim Hover creme
-    &:hover {
-      color: $color-creme;
-    }
-  }
-}
-
-// ---------- Senden und Rückmeldung ----------
-.actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 24px;
-  margin-top: 12px;
-
-  @include mobile {
-    flex-direction: column-reverse;
-    align-items: flex-end;
-    gap: 12px;
-  }
-}
-
-.feedback {
-  flex: 1;
-  min-height: 22px;
-  font-size: 16px;
-
-  &.success {
-    color: $color-blue;
-  }
-
-  &.failure {
-    color: $color-error;
-  }
-}
-
-.send {
-  height: 48px;
-  padding: 13px 30px 10px;
-  border: 1px solid $color-blue;
-  border-radius: 30px;
-  background: transparent;
-  color: $color-blue;
-  font-size: 18px;
-  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
-
-  @include mobile {
-    height: 43px;
-    font-size: 14px;
-  }
-
-  // Wie Button Secondary: leichte Creme-Fläche beim Hover
-  &:hover:not(:disabled) {
-    background: rgba($color-creme, 0.12);
-  }
-
-  // Figma "inactive": creme Rahmen, halb transparent
-  &:disabled {
-    border-color: $color-creme;
-    color: $color-creme;
-    opacity: 0.5;
-    cursor: not-allowed;
   }
 }

@@ -1,8 +1,5 @@
 @use 'tokens' as *;
 
-// Schriften (Anta, Josefin Sans) liegen lokal im Projekt und werden über angular.json geladen,
-// nicht von Google-Servern. Das ist DSGVO-freundlich.
-
 :root {
   --color-dark: #{$color-dark};
   --color-blue: #{$color-blue};
@@ -20,17 +17,14 @@
 
 html {
   scroll-behavior: smooth;
-  // Scrollbalken überall ausblenden: gescrollt wird per Mausrad, Touchpad
-  // oder Wischen. Seitlich wird nie gescrollt, Überstände werden abgeschnitten.
   overflow-x: clip;
-  scrollbar-width: none; // Firefox
+  scrollbar-width: none;
 }
 
 body {
   overflow-x: clip;
 }
 
-// Chrome, Edge, Safari
 *::-webkit-scrollbar {
   display: none;
 }
@@ -70,7 +64,6 @@ button {
   cursor: pointer;
 }
 
-// ---------- Buttons (Figma: Button Primary / Secondary) ----------
 .btn {
   display: inline-flex;
   align-items: center;
@@ -95,7 +88,6 @@ button {
   background: $color-blue;
   color: $color-dark;
 
-  // Figma: Hover = Creme-Fläche
   &:hover {
     background: $color-creme;
     border-color: $color-creme;
@@ -107,13 +99,11 @@ button {
   background: transparent;
   color: $color-blue;
 
-  // Figma: Hover = leichte Creme-Fläche (12 %)
   &:hover {
     background: rgba($color-creme, 0.12);
   }
 }
 
-// Text nur für Screenreader
 .visually-hidden {
   position: absolute;
   width: 1px;

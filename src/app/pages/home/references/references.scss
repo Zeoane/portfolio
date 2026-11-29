@@ -56,7 +56,6 @@ h2 {
   }
 
   @include mobile {
-    // Mobile: waagerecht wischen
     flex-wrap: nowrap;
     justify-content: flex-start;
     gap: 16px;
@@ -80,7 +79,6 @@ h2 {
   padding: 80px 64px 0;
   text-align: center;
 
-  // Figma: References shape hover dreht die Form und macht sie kräftiger
   &::before {
     content: '';
     position: absolute;

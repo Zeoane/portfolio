@@ -39,7 +39,6 @@ h2 {
   }
 }
 
-// ---------- Icon-Raster ----------
 .grid {
   display: flex;
   flex-wrap: wrap;
@@ -87,7 +86,6 @@ h2 {
     color: $color-blue;
 
     @include mobile {
-      // Mobile zeigt nur die Icons, Name bleibt für Screenreader erhalten
       position: absolute;
       width: 1px;
       height: 1px;
@@ -98,7 +96,6 @@ h2 {
   }
 }
 
-// ---------- "Was ich gerade lerne" in der Blase ----------
 .learning {
   display: flex;
   flex-direction: column;
@@ -111,7 +108,6 @@ h2 {
   padding: 81px 36px 0;
   text-align: center;
 
-  // Form als eigene Ebene, damit sie sich beim Hover drehen kann (Figma: Skill Ellipse hover)
   &::before {
     content: '';
     position: absolute;

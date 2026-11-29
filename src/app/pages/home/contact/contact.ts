@@ -7,22 +7,20 @@ import { LINKS } from '../../../data/links';
 
 type SendState = 'idle' | 'sending' | 'success' | 'error';
 
-/** E-Mail mit Punkt in der Domain (Validators.email würde auch "a@b" erlauben) */
+/** Email pattern that requires a domain with a dot. */
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 @Component({
   selector: 'app-contact',
   imports: [ReactiveFormsModule, RouterLink, TranslatePipe],
   templateUrl: './contact.html',
-  styleUrl: './contact.scss',
+  styleUrls: ['./contact.scss', './contact-form.scss'],
 })
 export class Contact {
   private readonly http = inject(HttpClient);
   protected readonly links = LINKS;
   protected readonly state = signal<SendState>('idle');
 
-  // Der Senden-Button reagiert sofort auf jede Eingabe.
-  // Fehlermeldungen erscheinen aber erst, wenn ein Feld verlassen wurde (onBlur, siehe showError).
   protected readonly form = inject(FormBuilder).nonNullable.group({
     name: ['', [Validators.required, Validators.minLength(2)]],
     email: ['', [Validators.required, Validators.pattern(EMAIL_PATTERN)]],
@@ -30,32 +28,37 @@ export class Contact {
     privacy: [false, Validators.requiredTrue],
   });
 
-  /** "touched" wird beim Verlassen des Feldes (blur) gesetzt */
+  /** Shows an error once the field was left invalid. */
   protected showError(field: keyof typeof this.form.controls): boolean {
     const control = this.form.controls[field];
     return control.invalid && control.touched;
   }
 
-  /** Figma "done": Haken im Feld, wenn die Eingabe gültig ist */
+  /** Shows the check mark once the field is valid. */
   protected isDone(field: 'name' | 'email' | 'message'): boolean {
     const control = this.form.controls[field];
     return control.valid && control.touched;
   }
 
+  /** Validates the form and sends it. */
   protected submit(): void {
     if (this.form.invalid || this.state() === 'sending') {
       this.form.markAllAsTouched();
       return;
     }
     this.state.set('sending');
+    if (isDevMode()) this.simulateSend();
+    else this.send();
+  }
 
-    // Im lokalen Entwicklungsserver gibt es kein Netlify. Dort wird der Versand nur simuliert.
-    if (isDevMode()) {
-      console.info('[Kontakt] Testmodus, nichts gesendet:', this.form.getRawValue());
-      setTimeout(() => this.finish(true), 600);
-      return;
-    }
+  /** Simulates sending on the local dev server without Netlify. */
+  private simulateSend(): void {
+    console.info('[Kontakt] Testmodus, nichts gesendet:', this.form.getRawValue());
+    setTimeout(() => this.finish(true), 600);
+  }
 
+  /** Posts the form to Netlify Forms. */
+  private send(): void {
     const { name, email, message } = this.form.getRawValue();
     const body = new URLSearchParams({ 'form-name': 'contact', name, email, message, privacy: 'ja' }).toString();
     this.http
@@ -66,6 +69,7 @@ export class Contact {
       .subscribe({ next: () => this.finish(true), error: () => this.finish(false) });
   }
 
+  /** Shows the send result and resets the form on success. */
   private finish(success: boolean): void {
     this.state.set(success ? 'success' : 'error');
     if (success) this.form.reset();

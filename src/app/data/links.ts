@@ -1,4 +1,4 @@
-/** Persönliche Links an einer Stelle, damit sie überall gleich sind. */
+/** Personal contact and profile links. */
 export const LINKS = {
   email: 'gabriele-lerch@outlook.de',
   github: 'https://github.com/Zeoane',

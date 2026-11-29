@@ -3,7 +3,7 @@ export interface Skill {
   icon: string;
 }
 
-/** Reihenfolge wie in der Figma-Vorlage. Icons liegen in public/icons/skills. */
+/** Skills in Figma order. */
 export const SKILLS: Skill[] = [
   { name: 'Angular', icon: 'angular' },
   { name: 'TypeScript', icon: 'typescript' },
@@ -17,7 +17,7 @@ export const SKILLS: Skill[] = [
   { name: 'Scrum', icon: 'scrum' },
 ];
 
-/** "Was ich gerade lerne". Icons liegen in public/icons als learn-<icon>.svg */
+/** Technologies currently being learned. */
 export const LEARNING: Skill[] = [
   { name: 'Python', icon: 'python' },
   { name: 'Django', icon: 'django' },
@@ -25,7 +25,7 @@ export const LEARNING: Skill[] = [
   { name: 'Linux', icon: 'linux' },
 ];
 
-/** Anzeigenamen für Technologie-Icons in den Projekten (zusätzlich zu SKILLS) */
+/** Display names for project icons not listed in SKILLS. */
 export const TECH_NAMES: Record<string, string> = {
   python: 'Python',
   django: 'Django',

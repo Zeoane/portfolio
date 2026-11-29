@@ -7,7 +7,7 @@
 
   @include mobile {
     width: min(344px, 100% - 32px);
-    padding-top: 80px; // Figma mobil: 80px über der Überschrift
+    padding-top: 80px;
   }
 }
 
@@ -85,7 +85,6 @@ h2 {
     left: 25px;
   }
 
-  // Figma: Blase und Schatten erscheinen erst beim Hover
   .pin-bg,
   .shadow {
     opacity: 0;

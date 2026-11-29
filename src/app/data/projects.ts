@@ -1,25 +1,22 @@
 export interface Project {
-  /** Schlüssel für die Texte in public/i18n (projects.<key>.…) */
+  /** Translation key in public/i18n (projects.<key>). */
   key: string;
   name: string;
-  /** Skill-Icons aus public/icons/skills (gleiche Namen wie in skills.ts) */
+  /** Icon names from public/icons/skills. */
   technologies: string[];
-  /** Pfad zum Screenshot in public/img, leer solange noch keiner da ist */
+  /** Screenshot path in public/img. */
   screenshot: string;
-  /** Leer lassen, solange es noch keinen Live-Test gibt. Dann wird kein Button angezeigt. */
+  /** Live demo URL, empty hides the button. */
   liveUrl: string;
-  /** Leer lassen, solange das Repository noch nicht öffentlich ist. */
+  /** Repository URL, empty hides the button. */
   githubUrl: string;
-  /** false = Projekt wird nicht angezeigt (zum Ausblenden, ohne etwas zu löschen) */
+  /** Whether the project is listed. */
   show: boolean;
-  /** true = aktuelles Projekt, an dem noch gearbeitet wird */
+  /** Marks the project as work in progress. */
   ongoing?: boolean;
 }
 
-/**
- * Alle Projekte in der Reihenfolge der Tabs.
- * Ein- und ausblenden über "show". Die Nummern der Tabs passen sich automatisch an.
- */
+/** All projects in tab order. */
 export const ALL_PROJECTS: Project[] = [
   {
     key: 'dabubble',
@@ -46,7 +43,6 @@ export const ALL_PROJECTS: Project[] = [
     screenshot: 'img/project-cuisine.webp',
     liveUrl: 'https://cuisine.gabriele-lerch.dev',
     githubUrl: 'https://github.com/Zeoane/Code-Cuisine',
-    // Noch offen, ob es im Portfolio bleibt. Zum Ausblenden auf false setzen.
     show: true,
   },
   {
@@ -63,7 +59,6 @@ export const ALL_PROJECTS: Project[] = [
     name: 'KanMind',
     technologies: ['python', 'django', 'drf', 'rest-api'],
     screenshot: 'img/project-kanmind.webp',
-    // Backend-Projekt, das Frontend war vorgegeben. Links eintragen, sobald vorhanden.
     liveUrl: '',
     githubUrl: '',
     show: true,
@@ -71,5 +66,5 @@ export const ALL_PROJECTS: Project[] = [
   },
 ];
 
-/** Nur die sichtbaren Projekte */
+/** Visible projects only. */
 export const PROJECTS: Project[] = ALL_PROJECTS.filter((project) => project.show);

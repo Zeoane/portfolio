@@ -10,6 +10,6 @@ import { LanguageService } from './language.service';
   styleUrl: './app.scss',
 })
 export class App {
-  // Wird hier geladen, damit die gespeicherte Sprache sofort beim Start gilt.
+  /** Injected at startup so the saved language applies immediately. */
   private language = inject(LanguageService);
 }

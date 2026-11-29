@@ -14,20 +14,22 @@ export class Projects {
   protected readonly activeIndex = signal(0);
   protected readonly active = computed(() => this.projects[this.activeIndex()]);
 
-  /** Anzeigename einer Technologie, z. B. "typescript" -> "TypeScript" */
+  /** Returns the display name of a technology icon. */
   protected techName(icon: string): string {
     return SKILLS.find((skill) => skill.icon === icon)?.name ?? TECH_NAMES[icon] ?? icon;
   }
 
+  /** Returns all technology names as a comma list. */
   protected techList(icons: string[]): string {
     return icons.map((icon) => this.techName(icon)).join(', ');
   }
 
+  /** Activates the project tab at the given index. */
   protected select(index: number): void {
     this.activeIndex.set(index);
   }
 
-  /** Pfeiltasten wechseln zwischen den Tabs (Barrierefreiheit) */
+  /** Switches tabs with the arrow keys. */
   protected onTabKey(event: KeyboardEvent): void {
     const count = this.projects.length;
     let next = this.activeIndex();

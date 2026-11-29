@@ -1,29 +1,23 @@
-// Design-Tokens aus Figma (Portfolio, Version 2 / "Version 5" Variablen)
 
-// Farben
-$color-dark: #262e34; // Primary dark grey (Hintergrund)
-$color-blue: #89bcd9; // Primary blue (Akzent)
-$color-creme: #f8f5ec; // Creme-white (Text)
+$color-dark: #262e34;
+$color-blue: #89bcd9;
+$color-creme: #f8f5ec;
 $color-white: #fffdfd;
-$color-panel: #2d383f; // Hintergrund aktiver Projekt-Tab
-$color-error: #e44c36; // Fehlermeldungen im Formular
+$color-panel: #2d383f;
+$color-error: #e44c36;
 
-// Schriften
 $font-headline: 'Anta', sans-serif;
 $font-text: 'Josefin Sans', sans-serif;
 
-// Schriftgrößen Desktop
-$fs-h1: 88px; // Name im Hero
-$fs-h2: 60px; // Sektions-Überschriften
-$fs-p: 18px; // Fließtext und Button-Text
+$fs-h1: 88px;
+$fs-h2: 60px;
+$fs-p: 18px;
 $fs-small: 14px;
 $line-height: 1.2;
 
-// Layout
 $content-max-width: 1440px;
-$content-padding-x: 112px; // seitlicher Abstand im Desktop-Mockup
+$content-padding-x: 112px;
 
-// Breakpoints
 $bp-tablet: 1024px;
 $bp-mobile: 600px;
 

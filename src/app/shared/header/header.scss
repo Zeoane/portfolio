@@ -4,7 +4,6 @@
   display: block;
 }
 
-// ---------- Desktop: blaue Menüleiste ----------
 .bar {
   background: $color-blue;
 
@@ -20,7 +19,6 @@
   max-width: $content-max-width;
   height: 104px;
   margin: 0 auto;
-  // Figma 1440px: 109px seitlich, schrumpft mit, damit nichts umbricht
   padding: 16px clamp(32px, 7.6vw, 109px);
 }
 
@@ -57,7 +55,6 @@
       color: $color-creme;
     }
 
-    // Figma: aktiver Menüpunkt bekommt eine dunkle, leicht gedrehte Blase
     &.active::before {
       content: '';
       position: absolute;
@@ -78,7 +75,6 @@
   }
 }
 
-// ---------- DE/EN-Schalter (Desktop und mobiles Menü) ----------
 .lang-toggle {
   display: flex;
   align-items: center;
@@ -106,7 +102,6 @@
   }
 }
 
-// ---------- Mobile: Logo und Burger ----------
 .topbar {
   display: none;
   position: relative;
@@ -174,8 +169,6 @@
 .mobile-menu {
   position: absolute;
   z-index: 1;
-  // Figma (Overlay 353 x 370): liegt genau über Foto und blauer Form im Hero,
-  // schließt oben und unten bündig mit dem Foto ab (y 122 bis 492) und ist etwas größer als die Form (311 x 326) dahinter
   top: 122px;
   left: 50%;
   display: flex;

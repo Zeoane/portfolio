@@ -5,7 +5,6 @@
   </div>
 </ng-template>
 
-<!-- Desktop: blaue Menüleiste -->
 <div class="bar">
   <div class="bar-inner">
     <a routerLink="/" class="home-link" [attr.aria-label]="'nav.home' | translate">
@@ -25,7 +24,6 @@
   </div>
 </div>
 
-<!-- Mobile: Logo und Burger-Button -->
 <div class="topbar">
   <a routerLink="/" class="home-link" [attr.aria-label]="'nav.home' | translate" (click)="closeMenu()">
     <app-logo [compact]="true" />

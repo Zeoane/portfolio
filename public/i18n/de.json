@@ -59,15 +59,15 @@
     },
     "cuisine": {
       "duration": "3 Wochen",
-      "about": "Code à Cuisine schlägt aus den Zutaten, die gerade im Kühlschrank sind, passende Rezepte vor. Die Vorschläge erzeugt eine KI.",
-      "organisation": "Ich habe das Projekt mit TypeScript typsicher aufgebaut und die Anfrage an die KI in einem eigenen Modul gekapselt, damit sie leicht austauschbar ist.",
-      "teamwork": "Code à Cuisine habe ich allein umgesetzt. Frontend und n8n-Workflows sind sauber getrennt, sodass beide Teile unabhängig voneinander weiterentwickelt werden können."
+      "about": "Code à Cuisine schlägt passende Rezepte auf Basis der Zutaten vor, die gerade im Kühlschrank sind. Die Rezeptideen werden dabei dynamisch mithilfe einer KI generiert.",
+      "organisation": "Um Fehler frühzeitig zu vermeiden, ist das gesamte Projekt mit TypeScript typsicher aufgebaut. Die Kommunikation mit der KI ist in einem eigenen Modul gekapselt, sodass sich die Anbindung bei Bedarf jederzeit leicht anpassen oder austauschen lässt.",
+      "teamwork": "Umgesetzt wurde Code à Cuisine als Einzelprojekt mit einer klaren architektonischen Trennung: Frontend und n8n-Workflows laufen unabhängig voneinander, sodass beide Bereiche flexibel gewartet und weiterentwickelt werden können."
     },
     "pollo": {
       "duration": "3 Wochen",
       "about": "El Pollo Loco ist ein kurzweiliges Jump-and-Run-Spiel: Pepe springt über Hühner, sammelt Münzen und Flaschen und tritt am Ende gegen das Riesenhuhn an.",
-      "organisation": "Das Spiel ist objektorientiert aufgebaut: Jede Figur ist eine eigene Klasse, die von gemeinsamen Basisklassen erbt. Ein Game Loop aktualisiert und zeichnet alle Objekte auf dem HTML-Canvas, Kollisionen prüfe ich mit Bounding Boxes (AABB), und Zustandsautomaten steuern Bewegungen und Animationen.",
-      "teamwork": "El Pollo Loco habe ich allein umgesetzt. Dank der klaren Klassenstruktur lassen sich neue Gegner oder Objekte ergänzen, ohne bestehenden Code umzubauen."
+      "organisation": "Um die Spiellogik übersichtlich und erweiterbar zu halten, ist das Spiel objektorientiert aufgebaut: Jede Figur basiert auf einer eigenen Klasse, die von gemeinsamen Basisklassen erbt. Ein zentraler Game Loop aktualisiert und zeichnet alle Elemente auf dem HTML-Canvas, während Kollisionen über Bounding Boxes (AABB) geprüft und Bewegungen sowie Animationen über Zustandsautomaten gesteuert werden.",
+      "teamwork": "Umgesetzt wurde El Pollo Loco als Einzelprojekt mit Fokus auf eine saubere Architektur. Durch die klare Klassenstruktur lassen sich jederzeit neue Gegner oder Spielelemente ergänzen, ohne bestehenden Code umbauen zu müssen."
     },
     "ongoing": "in Arbeit",
     "ongoingScreenshot": "Aktuelles Projekt, Screenshot folgt",

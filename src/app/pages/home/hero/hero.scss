@@ -1,12 +1,5 @@
 @use 'tokens' as *;
 
-// Ab 601px skaliert die ganze Hero-Bühne proportional zur Figma-Vorlage
-// (1440 x 900: 91px Luft oben, Bühne 1214 x 705, Menüleiste 104px).
-// --u ist "ein Figma-Pixel": so groß, dass die Bühne in Breite UND Höhe passt.
-// Foto, Name, Abstände und Pfeil wachsen und schrumpfen dadurch gemeinsam.
-// Der Hero ist immer 100vh hoch (DA-Checkliste). Ab 601px stehen Foto, Form und
-// Name immer nebeneinander und skalieren gemeinsam, ihre Abstände bleiben
-// dadurch beim Verkleinern stabil im Figma-Verhältnis.
 .hero {
   --u: min(100vw / 1440, (100svh - 104px) / 796, 1.6px);
 
@@ -15,11 +8,8 @@
   height: 100vh;
   height: 100svh;
 
-  // Mobil exakt nach Figma (9_Mobile): Hero endet mit dem Pfeil bei 706px
   @include mobile {
     height: auto;
-    // das geöffnete Menü (353px breit) darf auf sehr schmalen Handys
-    // seitlich angeschnitten werden, ohne horizontales Scrollen auszulösen
     overflow-x: clip;
   }
 }
@@ -32,7 +22,6 @@
   }
 }
 
-// Bühne: Foto links, Name rechts, Social-Icons ganz rechts (Figma: 1214 x 705)
 .stage {
   position: relative;
   display: grid;
@@ -44,7 +33,6 @@
   margin: 0 auto;
   padding-top: calc(91 * var(--u));
 
-  // Mobil: Foto, Name und Pfeil untereinander, mittig auf der Bildschirmhöhe
   @include mobile {
     display: flex;
     flex-direction: column;
@@ -56,7 +44,6 @@
   }
 }
 
-// ---------- Foto mit blauer Form ----------
 .portrait {
   grid-column: 2;
   position: relative;
@@ -67,7 +54,7 @@
     align-self: center;
     width: 267px;
     height: 370px;
-    margin-top: 21px; // Figma: Foto beginnt bei y 122
+    margin-top: 21px;
   }
 }
 
@@ -89,13 +76,11 @@
   }
 }
 
-// Figma: Hover über dem Foto dreht die Form und macht sie etwas dunkler
 .portrait:hover .blob-desktop {
   transform: rotate(18deg);
   filter: brightness(0.86) saturate(1.15);
 }
 
-// Form wie in der mobilen Vorlage: 311 x 326, hinter dem Foto
 .blob-mobile {
   display: none;
   top: 43px;
@@ -119,7 +104,6 @@
   @include mobile {
     object-fit: cover;
     object-position: center top;
-    // Unterkante folgt der blauen Form, oben darf der Kopf herausragen
     -webkit-mask:
       linear-gradient(#000, #000) top / 100% 50% no-repeat,
       url('/icons/overlay-bg.svg') 50% 100% / 311px 326px no-repeat;
@@ -129,7 +113,6 @@
   }
 }
 
-// ---------- Name, Rolle, Pfeil ----------
 .intro {
   grid-column: 3;
   display: flex;
@@ -140,12 +123,12 @@
   text-align: center;
 
   @include mobile {
-    padding: 8px 0 0; // Figma: Name 8px unter dem Foto
+    padding: 8px 0 0;
   }
 
   h1 {
     margin-top: calc(37 * var(--u));
-    font-size: calc(88 * var(--u)); // Figma: 88px ($fs-h1);
+    font-size: calc(88 * var(--u));
     color: $color-creme;
     white-space: nowrap;
 
@@ -171,7 +154,6 @@
   }
 }
 
-// Logo wächst mit der Bühne mit (Figma: 66px breit)
 .intro-logo {
   width: calc(66 * var(--u));
 
@@ -195,8 +177,6 @@
 .scroll-down {
   display: block;
   margin-top: calc(145 * var(--u));
-  // Rahmen per CSS statt im SVG: CSS-Rahmen rastet auf ganze Bildschirmpixel ein,
-  // dadurch wirken die geraden Seiten nicht mehr heller/verwaschen.
   position: relative;
   width: calc(38 * var(--u));
   height: calc(89 * var(--u));
@@ -218,7 +198,6 @@
   }
   transition: background-color 0.2s ease;
 
-  // Figma: Hover = leichte Creme-Fläche im Pfeil
   &:hover {
     background: rgba($color-creme, 0.12);
   }
@@ -231,13 +210,10 @@
   }
 }
 
-// ---------- Social-Icons rechts oben ----------
 .social {
   grid-column: 4;
   align-self: start;
   margin-top: calc(68 * var(--u));
-  // Icons (Figma 30px, 16px Abstand) skalieren mit der Bühne, damit sie in
-  // jedem Format in ihrer Spalte bleiben und nicht in den Namen laufen
   gap: calc(16 * var(--u));
 
   ::ng-deep a {
@@ -255,11 +231,6 @@
   }
 }
 
-// ---------- Hochformat (Tablet hochkant, 601px+) ----------
-// Nebeneinander würde die Bühne hier nur einen Teil der Höhe füllen. Darum
-// stehen Logo, Name und Pfeil über dem Foto, mit festen Abständen im
-// Figma-Verhältnis. Die Gruppe ist so groß, dass sie die 100vh ausfüllt.
-// Höhe der Gruppe in Figma-Pixeln: 60 + 78 + 37 + 106 + 11 + 48 + 40 + 89 + 40 + 683 = 1192
 @media (min-width: 601px) and (orientation: portrait) {
   .hero {
     --u: min(100vw / 900, (100svh - 104px) / 1192, 1.6px);
