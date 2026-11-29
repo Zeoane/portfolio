@@ -119,8 +119,8 @@
     "privacyError": "Bitte stimmen Sie der Datenschutzerklärung zu.",
     "send": "Senden",
     "sending": "Wird gesendet …",
-    "success": "Danke für Ihre Nachricht! Ich melde mich so schnell wie möglich.",
-    "failure": "Das hat leider nicht geklappt. Bitte versuchen Sie es später noch einmal oder schreiben Sie mir direkt eine E-Mail."
+    "success": "Ihre E-Mail wurde erfolgreich versendet.",
+    "failure": "Leider hat die Zustellung der E-Mail nicht geklappt. Bitte versuchen Sie es später noch einmal."
   },
   "footer": {
     "legalNotice": "Impressum",

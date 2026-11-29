@@ -212,15 +212,24 @@ textarea {
 
 .feedback {
   flex: 1;
-  min-height: 22px;
-  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 48px;
+  font-size: 18px;
+  color: $color-blue;
+  text-align: right;
+  opacity: 0;
+  transition: opacity 0.4s ease;
 
-  &.success {
-    color: $color-blue;
+  @include mobile {
+    min-height: 51px;
+    font-size: 14px;
+    line-height: 17px;
   }
 
-  &.failure {
-    color: $color-error;
+  &.visible {
+    opacity: 1;
   }
 }
 

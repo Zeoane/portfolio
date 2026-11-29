@@ -5,7 +5,7 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LINKS } from '../../../data/links';
 
-type SendState = 'idle' | 'sending' | 'success' | 'error';
+type SendState = 'idle' | 'sending';
 
 /** Email pattern that requires a domain with a dot. */
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -20,6 +20,9 @@ export class Contact {
   private readonly http = inject(HttpClient);
   protected readonly links = LINKS;
   protected readonly state = signal<SendState>('idle');
+  protected readonly feedback = signal<'success' | 'error' | null>(null);
+  protected readonly feedbackVisible = signal(false);
+  private feedbackTimer?: ReturnType<typeof setTimeout>;
 
   protected readonly form = inject(FormBuilder).nonNullable.group({
     name: ['', [Validators.required, Validators.minLength(2)]],
@@ -69,10 +72,13 @@ export class Contact {
       .subscribe({ next: () => this.finish(true), error: () => this.finish(false) });
   }
 
-  /** Shows the send result and resets the form on success. */
+  /** Shows the send result for 7 seconds and resets the form on success. */
   private finish(success: boolean): void {
-    this.state.set(success ? 'success' : 'error');
+    this.state.set('idle');
     if (success) this.form.reset();
-    setTimeout(() => this.state.set('idle'), 6000);
+    this.feedback.set(success ? 'success' : 'error');
+    this.feedbackVisible.set(true);
+    clearTimeout(this.feedbackTimer);
+    this.feedbackTimer = setTimeout(() => this.feedbackVisible.set(false), 7000);
   }
 }

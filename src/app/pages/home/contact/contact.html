@@ -113,14 +113,9 @@
     </div>
 
     <div class="actions">
-      <p class="feedback" [class.success]="state() === 'success'" [class.failure]="state() === 'error'" role="status">
-        @switch (state()) {
-          @case ('success') {
-            {{ 'contact.success' | translate }}
-          }
-          @case ('error') {
-            {{ 'contact.failure' | translate }}
-          }
+      <p class="feedback" [class.visible]="feedbackVisible()" role="status">
+        @if (feedback()) {
+          {{ (feedback() === 'success' ? 'contact.success' : 'contact.failure') | translate }}
         }
       </p>
       <button type="submit" class="send" [disabled]="form.invalid || state() === 'sending'">
