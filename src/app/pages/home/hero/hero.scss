@@ -1,7 +1,7 @@
 @use 'tokens' as *;
 
 .hero {
-  --u: min(100vw / 1440, (100svh - 104px) / 796, 1.6px);
+  --u: min(100vw / 1440, (100svh - 104px) / 796);
 
   display: flex;
   flex-direction: column;
@@ -270,5 +270,15 @@
     top: calc(60 * var(--u));
     right: 32px;
     margin: 0;
+  }
+}
+
+@media (min-width: 601px) and (orientation: landscape) and (max-aspect-ratio: 16/10) {
+  .hero {
+    --u: min(100vw / 1260, (100svh - 104px) / 796);
+  }
+
+  .stage {
+    margin-top: auto;
   }
 }
