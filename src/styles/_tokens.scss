@@ -15,9 +15,10 @@ $fs-p: 18px;
 $fs-small: 14px;
 $line-height: 1.2;
 
-$content-max-width: 1440px;
+$layout-u: var(--layout-u, 1px);
+$content-max-width: calc(1440 * #{$layout-u});
 $content-padding-x: 112px;
-$page-gutter: clamp(24px, 7.8vw, $content-padding-x);
+$page-gutter: clamp(24px, 7.8vw, calc(112 * #{$layout-u}));
 
 $bp-tablet: 1024px;
 $bp-mobile: 600px;

@@ -5,6 +5,7 @@
   --color-blue: #{$color-blue};
   --color-creme: #{$color-creme};
   --color-white: #{$color-white};
+  --layout-u: max(1px, min(100vw / 1440, (100svh - 104px) / 796));
 }
 
 *,

@@ -1,7 +1,7 @@
 @use 'tokens' as *;
 
 .hero {
-  --u: min(100vw / 1440, (100svh - 104px) / 796, 1px);
+  --u: min(100vw / 1440, (100svh - 104px) / 796);
 
   display: flex;
   flex-direction: column;
