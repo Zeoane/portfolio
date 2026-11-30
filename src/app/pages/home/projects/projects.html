@@ -15,8 +15,7 @@
           aria-controls="project-panel"
           (click)="select(i)"
         >
-          <span class="tab-desktop">{{ i + 1 }}. {{ project.name }}</span>
-          <span class="tab-mobile">{{ i + 1 }}. {{ 'projects.projectLabel' | translate }}</span>
+          {{ project.name }}
         </button>
       }
     </div>

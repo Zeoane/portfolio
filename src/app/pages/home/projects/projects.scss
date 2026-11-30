@@ -38,13 +38,14 @@ h2 {
   gap: 8px;
 
   @include tablet {
-    overflow-x: auto;
-    scrollbar-width: none;
+    justify-content: space-between;
+    gap: 4px;
+    padding-right: 24px;
   }
 
   @include mobile {
-    justify-content: space-between;
     gap: 0;
+    padding-right: 0;
   }
 }
 
@@ -68,38 +69,21 @@ h2 {
   }
 
   @include tablet {
-    flex-shrink: 0;
-    padding: 18px 18px 14px;
-    font-size: clamp(18px, 2.6vw, 30px);
-    white-space: nowrap;
+    padding: 16px 14px 12px;
+    font-size: clamp(17px, 2.5vw, 30px);
+    line-height: 1.2;
   }
 
   @include mobile {
-    flex-shrink: 1;
-    white-space: normal;
-    padding: 9px 6px 8px;
+    padding: 9px 5px 8px;
     border-radius: 20px 20px 0 0;
     color: $color-creme;
-    font-size: 15px;
+    font-size: clamp(13px, 3.9vw, 15px);
     font-weight: 400;
 
     &.active {
       color: $color-blue;
     }
-  }
-}
-
-.tab-mobile {
-  display: none;
-}
-
-@include mobile {
-  .tab-desktop {
-    display: none;
-  }
-
-  .tab-mobile {
-    display: inline;
   }
 }
 
