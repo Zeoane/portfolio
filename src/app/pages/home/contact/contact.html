@@ -118,7 +118,7 @@
     <div class="actions">
       <p class="feedback" [class.visible]="feedbackVisible()" role="status">
         @if (feedback()) {
-          {{ (feedback() === 'success' ? 'contact.success' : 'contact.failure') | translate }}
+          {{ feedbackKey() | translate }}
         }
       </p>
       <button type="submit" class="send" [disabled]="form.invalid || state() === 'sending'">

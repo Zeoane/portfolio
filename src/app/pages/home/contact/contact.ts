@@ -4,8 +4,17 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LINKS } from '../../../data/links';
+import { EmailDomainCheck } from './email-domain-check';
 
 type SendState = 'idle' | 'sending';
+type Feedback = 'success' | 'error' | 'unknownDomain';
+
+/** Translation keys of the feedback texts. */
+const FEEDBACK_KEYS: Record<Feedback, string> = {
+  success: 'contact.success',
+  error: 'contact.failure',
+  unknownDomain: 'contact.unknownDomain',
+};
 
 /** Letters with single spaces, hyphens, apostrophes or dots in between, no digits. */
 const NAME_PATTERN = /^\s*\p{L}+(?:[ '’.-]+\p{L}+)*\.?\s*$/u;
@@ -28,10 +37,11 @@ const FORM_ENDPOINT = '/__forms.html';
 })
 export class Contact {
   private readonly http = inject(HttpClient);
+  private readonly domainCheck = inject(EmailDomainCheck);
   protected readonly links = LINKS;
   protected readonly maxLength = MAX_LENGTH;
   protected readonly state = signal<SendState>('idle');
-  protected readonly feedback = signal<'success' | 'error' | null>(null);
+  protected readonly feedback = signal<Feedback | null>(null);
   protected readonly feedbackVisible = signal(false);
   private feedbackTimer?: ReturnType<typeof setTimeout>;
 
@@ -86,6 +96,19 @@ export class Contact {
       return;
     }
     this.state.set('sending');
+    this.domainCheck
+      .acceptsMail(this.form.controls.email.value)
+      .subscribe((ok) => (ok ? this.dispatch() : this.finish('unknownDomain')));
+  }
+
+  /** Returns the translation key of the current feedback. */
+  protected feedbackKey(): string {
+    const feedback = this.feedback();
+    return feedback ? FEEDBACK_KEYS[feedback] : '';
+  }
+
+  /** Sends for real or, on the local dev server, simulates it. */
+  private dispatch(): void {
     if (isDevMode()) this.simulateSend();
     else this.send();
   }
@@ -93,33 +116,31 @@ export class Contact {
   /** Simulates sending on the local dev server without Netlify. */
   private simulateSend(): void {
     console.info('[Kontakt] Testmodus, nichts gesendet:', this.form.getRawValue());
-    setTimeout(() => this.finish(true), 600);
+    setTimeout(() => this.finish('success'), 600);
   }
 
   /** Posts the form to Netlify Forms. */
   private send(): void {
-    const { name, email, message } = this.form.getRawValue();
-    const fields = {
-      'form-name': 'contact',
-      name: name.trim(),
-      email: email.trim(),
-      message: message.trim(),
-      privacy: 'ja',
-    };
-    const body = new URLSearchParams(fields).toString();
     this.http
-      .post(FORM_ENDPOINT, body, {
+      .post(FORM_ENDPOINT, this.formBody(), {
         headers: new HttpHeaders({ 'Content-Type': 'application/x-www-form-urlencoded' }),
         responseType: 'text',
       })
-      .subscribe({ next: () => this.finish(true), error: () => this.finish(false) });
+      .subscribe({ next: () => this.finish('success'), error: () => this.finish('error') });
+  }
+
+  /** Builds the url-encoded form body with trimmed values. */
+  private formBody(): string {
+    const { name, email, message } = this.form.getRawValue();
+    const trimmed = { name: name.trim(), email: email.trim(), message: message.trim() };
+    return new URLSearchParams({ 'form-name': 'contact', ...trimmed, privacy: 'ja' }).toString();
   }
 
   /** Shows the send result for 7 seconds and resets the form on success. */
-  private finish(success: boolean): void {
+  private finish(result: Feedback): void {
     this.state.set('idle');
-    if (success) this.form.reset();
-    this.feedback.set(success ? 'success' : 'error');
+    if (result === 'success') this.form.reset();
+    this.feedback.set(result);
     this.feedbackVisible.set(true);
     clearTimeout(this.feedbackTimer);
     this.feedbackTimer = setTimeout(() => this.feedbackVisible.set(false), 7000);

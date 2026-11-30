@@ -120,7 +120,8 @@
     "send": "Senden",
     "sending": "Wird gesendet …",
     "success": "Ihre E-Mail wurde erfolgreich versendet.",
-    "failure": "Leider hat die Zustellung der E-Mail nicht geklappt. Bitte versuchen Sie es später noch einmal."
+    "failure": "Leider hat die Zustellung der E-Mail nicht geklappt. Bitte versuchen Sie es später noch einmal.",
+    "unknownDomain": "Diese E-Mail-Adresse kann keine E-Mails empfangen. Bitte prüfen Sie Ihre Eingabe."
   },
   "footer": {
     "legalNotice": "Impressum",
