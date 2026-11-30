@@ -110,6 +110,7 @@
     "emailPlaceholder": "your@email.com",
     "messagePlaceholder": "Hello Gabriele, I am interested in …",
     "nameError": "Please enter your name.",
+    "nameInvalid": "Please use letters only.",
     "emailError": "Please enter a valid email address.",
     "messageError": "Please write me a message (at least 10 characters).",
     "privacyBefore": "I've read the",

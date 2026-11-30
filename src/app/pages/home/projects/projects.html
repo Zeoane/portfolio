@@ -12,7 +12,7 @@
           [class.active]="i === activeIndex()"
           [attr.aria-selected]="i === activeIndex()"
           [attr.tabindex]="i === activeIndex() ? 0 : -1"
-          aria-controls="project-panel"
+          [attr.aria-controls]="'project-panel-' + i"
           (click)="select(i)"
         >
           {{ project.name }}
@@ -21,75 +21,83 @@
     </div>
   </div>
 
-  @let project = active();
-  <div class="panel" id="project-panel" role="tabpanel" [attr.aria-labelledby]="'project-tab-' + activeIndex()">
-    <div class="panel-inner">
-      <div class="mobile-head">
-        <h3>
-          {{ project.name }}
-          @if (project.ongoing) {
-            <span class="badge">{{ 'projects.ongoing' | translate }}</span>
-          }
-        </h3>
-        <p>{{ 'projects.technologies' | translate }}: {{ techList(project.technologies) }}</p>
-        <p>{{ 'projects.duration' | translate }}: {{ 'projects.' + project.key + '.duration' | translate }}</p>
-      </div>
-
-      <div class="info">
-        <article>
+  <div class="panel">
+    @for (project of projects; track project.key; let i = $index) {
+      <div
+        class="panel-inner"
+        role="tabpanel"
+        [id]="'project-panel-' + i"
+        [attr.aria-labelledby]="'project-tab-' + i"
+        [class.hidden]="i !== activeIndex()"
+        [inert]="i !== activeIndex()"
+      >
+        <div class="mobile-head">
           <h3>
-            <img src="icons/bullet.svg" alt="" width="29" height="26" />
-            {{ 'projects.about' | translate }}
-            <span class="duration">{{ 'projects.duration' | translate }}: {{ 'projects.' + project.key + '.duration' | translate }}</span>
+            {{ project.name }}
             @if (project.ongoing) {
-              <span class="badge badge-desktop">{{ 'projects.ongoing' | translate }}</span>
+              <span class="badge">{{ 'projects.ongoing' | translate }}</span>
             }
           </h3>
-          <p>{{ 'projects.' + project.key + '.about' | translate }}</p>
-        </article>
-        <article>
-          <h3><img src="icons/bullet.svg" alt="" width="29" height="26" />{{ (project.ongoing ? 'projects.organisationOngoing' : 'projects.organisation') | translate }}</h3>
-          <p>{{ 'projects.' + project.key + '.organisation' | translate }}</p>
-        </article>
-        <article>
-          <h3><img src="icons/bullet.svg" alt="" width="29" height="26" />{{ 'projects.teamwork' | translate }}</h3>
-          <p>{{ 'projects.' + project.key + '.teamwork' | translate }}</p>
-        </article>
-      </div>
+          <p>{{ 'projects.technologies' | translate }}: {{ techList(project.technologies) }}</p>
+          <p>{{ 'projects.duration' | translate }}: {{ 'projects.' + project.key + '.duration' | translate }}</p>
+        </div>
 
-      <div class="visual">
-        <div class="tech">
-          <p>{{ 'projects.technologies' | translate }}</p>
-          <ul>
-            @for (tech of project.technologies; track tech) {
-              <li>
-                <img [src]="'icons/skills/' + tech + '.svg'" [alt]="techName(tech)" [title]="techName(tech)" width="36" height="36" />
-              </li>
+        <div class="info">
+          <article>
+            <h3>
+              <img src="icons/bullet.svg" alt="" width="29" height="26" />
+              {{ 'projects.about' | translate }}
+              <span class="duration">{{ 'projects.duration' | translate }}: {{ 'projects.' + project.key + '.duration' | translate }}</span>
+              @if (project.ongoing) {
+                <span class="badge badge-desktop">{{ 'projects.ongoing' | translate }}</span>
+              }
+            </h3>
+            <p>{{ 'projects.' + project.key + '.about' | translate }}</p>
+          </article>
+          <article>
+            <h3><img src="icons/bullet.svg" alt="" width="29" height="26" />{{ (project.ongoing ? 'projects.organisationOngoing' : 'projects.organisation') | translate }}</h3>
+            <p>{{ 'projects.' + project.key + '.organisation' | translate }}</p>
+          </article>
+          <article>
+            <h3><img src="icons/bullet.svg" alt="" width="29" height="26" />{{ 'projects.teamwork' | translate }}</h3>
+            <p>{{ 'projects.' + project.key + '.teamwork' | translate }}</p>
+          </article>
+        </div>
+
+        <div class="visual">
+          <div class="tech">
+            <p>{{ 'projects.technologies' | translate }}</p>
+            <ul>
+              @for (tech of project.technologies; track tech) {
+                <li>
+                  <img [src]="'icons/skills/' + tech + '.svg'" [alt]="techName(tech)" [title]="techName(tech)" width="36" height="36" />
+                </li>
+              }
+            </ul>
+          </div>
+
+          <div class="screenshot">
+            @if (project.screenshot) {
+              <img [src]="project.screenshot" [alt]="'projects.screenshotAlt' | translate: { name: project.name }" width="960" height="640" loading="lazy" />
+            } @else {
+              <span>{{ (project.ongoing ? 'projects.ongoingScreenshot' : 'projects.screenshotMissing') | translate }}</span>
             }
-          </ul>
-        </div>
+          </div>
 
-        <div class="screenshot">
-          @if (project.screenshot) {
-            <img [src]="project.screenshot" [alt]="'projects.screenshotAlt' | translate: { name: project.name }" width="960" height="640" loading="lazy" />
-          } @else {
-            <span>{{ (project.ongoing ? 'projects.ongoingScreenshot' : 'projects.screenshotMissing') | translate }}</span>
-          }
-        </div>
-
-        <div class="buttons">
-          @if (project.liveUrl) {
-            <a class="btn btn-primary" [href]="project.liveUrl" target="_blank" rel="noopener noreferrer">{{ 'projects.liveTest' | translate }}</a>
-          }
-          @if (project.githubUrl) {
-            <a class="btn btn-secondary" [href]="project.githubUrl" target="_blank" rel="noopener noreferrer">{{ 'projects.github' | translate }}</a>
-          }
-          @if (!project.liveUrl && !project.githubUrl) {
-            <a class="btn btn-primary" routerLink="/in-arbeit">{{ 'projects.liveTest' | translate }}</a>
-            <a class="btn btn-secondary" routerLink="/in-arbeit">{{ 'projects.github' | translate }}</a>
-          }
+          <div class="buttons">
+            @if (project.liveUrl) {
+              <a class="btn btn-primary" [href]="project.liveUrl" target="_blank" rel="noopener noreferrer">{{ 'projects.liveTest' | translate }}</a>
+            }
+            @if (project.githubUrl) {
+              <a class="btn btn-secondary" [href]="project.githubUrl" target="_blank" rel="noopener noreferrer">{{ 'projects.github' | translate }}</a>
+            }
+            @if (!project.liveUrl && !project.githubUrl) {
+              <a class="btn btn-primary" routerLink="/in-arbeit">{{ 'projects.liveTest' | translate }}</a>
+              <a class="btn btn-secondary" routerLink="/in-arbeit">{{ 'projects.github' | translate }}</a>
+            }
+          </div>
         </div>
       </div>
-    </div>
+    }
   </div>
 </section>

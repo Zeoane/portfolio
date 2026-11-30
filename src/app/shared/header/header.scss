@@ -19,7 +19,7 @@
   max-width: $content-max-width;
   height: 104px;
   margin: 0 auto;
-  padding: 16px clamp(32px, 7.6vw, 109px);
+  padding: 16px $page-gutter;
 }
 
 .home-link {

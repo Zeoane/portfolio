@@ -110,6 +110,7 @@
     "emailPlaceholder": "name@beispiel.de",
     "messagePlaceholder": "Hallo Gabriele, ich interessiere mich für …",
     "nameError": "Bitte geben Sie Ihren Namen ein.",
+    "nameInvalid": "Bitte nur Buchstaben verwenden.",
     "emailError": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
     "messageError": "Bitte schreiben Sie mir eine Nachricht (mindestens 10 Zeichen).",
     "privacyBefore": "Ich habe die",

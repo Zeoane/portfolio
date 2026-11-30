@@ -32,6 +32,7 @@
             type="text"
             formControlName="name"
             autocomplete="name"
+            [attr.maxlength]="maxLength.name"
             [placeholder]="'contact.namePlaceholder' | translate"
             [class.invalid]="showError('name')"
             [attr.aria-invalid]="showError('name')"
@@ -43,7 +44,7 @@
         </div>
         <p class="error" id="contact-name-error" aria-live="polite">
           @if (showError('name')) {
-            {{ 'contact.nameError' | translate }}
+            {{ nameErrorKey() | translate }}
           }
         </p>
       </div>
@@ -56,6 +57,7 @@
             type="email"
             formControlName="email"
             autocomplete="email"
+            [attr.maxlength]="maxLength.email"
             [placeholder]="'contact.emailPlaceholder' | translate"
             [class.invalid]="showError('email')"
             [attr.aria-invalid]="showError('email')"
@@ -79,6 +81,7 @@
         <textarea
           id="contact-message"
           formControlName="message"
+          [attr.maxlength]="maxLength.message"
           [placeholder]="'contact.messagePlaceholder' | translate"
           [class.invalid]="showError('message')"
           [attr.aria-invalid]="showError('message')"

@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { PROJECTS } from '../../../data/projects';
@@ -13,7 +13,6 @@ import { SKILLS, TECH_NAMES } from '../../../data/skills';
 export class Projects {
   protected readonly projects = PROJECTS;
   protected readonly activeIndex = signal(0);
-  protected readonly active = computed(() => this.projects[this.activeIndex()]);
 
   /** Returns the display name of a technology icon. */
   protected techName(icon: string): string {

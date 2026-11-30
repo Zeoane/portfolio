@@ -7,8 +7,18 @@ import { LINKS } from '../../../data/links';
 
 type SendState = 'idle' | 'sending';
 
-/** Email pattern that requires a domain with a dot. */
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+/** Letters with single spaces, hyphens, apostrophes or dots in between, no digits. */
+const NAME_PATTERN = /^\s*\p{L}+(?:[ '’.-]+\p{L}+)*\.?\s*$/u;
+
+/** Realistic email: dotted local part, domain labels and a 2–24 letter top-level domain. */
+const EMAIL_PATTERN =
+  /^[A-Za-z0-9_%+-]+(?:\.[A-Za-z0-9_%+-]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,24}$/;
+
+/** Maximum lengths of the text fields. */
+const MAX_LENGTH = { name: 50, email: 254, message: 1000 } as const;
+
+/** Small static file that receives the Netlify form post. */
+const FORM_ENDPOINT = '/__forms.html';
 
 @Component({
   selector: 'app-contact',
@@ -19,15 +29,34 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export class Contact {
   private readonly http = inject(HttpClient);
   protected readonly links = LINKS;
+  protected readonly maxLength = MAX_LENGTH;
   protected readonly state = signal<SendState>('idle');
   protected readonly feedback = signal<'success' | 'error' | null>(null);
   protected readonly feedbackVisible = signal(false);
   private feedbackTimer?: ReturnType<typeof setTimeout>;
 
   protected readonly form = inject(FormBuilder).nonNullable.group({
-    name: ['', [Validators.required, Validators.minLength(2)]],
-    email: ['', [Validators.required, Validators.pattern(EMAIL_PATTERN)]],
-    message: ['', [Validators.required, Validators.minLength(10)]],
+    name: [
+      '',
+      [
+        Validators.required,
+        Validators.minLength(2),
+        Validators.maxLength(MAX_LENGTH.name),
+        Validators.pattern(NAME_PATTERN),
+      ],
+    ],
+    email: [
+      '',
+      [
+        Validators.required,
+        Validators.maxLength(MAX_LENGTH.email),
+        Validators.pattern(EMAIL_PATTERN),
+      ],
+    ],
+    message: [
+      '',
+      [Validators.required, Validators.minLength(10), Validators.maxLength(MAX_LENGTH.message)],
+    ],
     privacy: [false, Validators.requiredTrue],
   });
 
@@ -35,6 +64,13 @@ export class Contact {
   protected showError(field: keyof typeof this.form.controls): boolean {
     const control = this.form.controls[field];
     return control.invalid && control.touched;
+  }
+
+  /** Returns the error text key for the name field. */
+  protected nameErrorKey(): string {
+    const control = this.form.controls.name;
+    const filled = control.value.trim().length >= 2;
+    return filled && control.hasError('pattern') ? 'contact.nameInvalid' : 'contact.nameError';
   }
 
   /** Shows the check mark once the field is valid. */
@@ -63,9 +99,16 @@ export class Contact {
   /** Posts the form to Netlify Forms. */
   private send(): void {
     const { name, email, message } = this.form.getRawValue();
-    const body = new URLSearchParams({ 'form-name': 'contact', name, email, message, privacy: 'ja' }).toString();
+    const fields = {
+      'form-name': 'contact',
+      name: name.trim(),
+      email: email.trim(),
+      message: message.trim(),
+      privacy: 'ja',
+    };
+    const body = new URLSearchParams(fields).toString();
     this.http
-      .post('/', body, {
+      .post(FORM_ENDPOINT, body, {
         headers: new HttpHeaders({ 'Content-Type': 'application/x-www-form-urlencoded' }),
         responseType: 'text',
       })

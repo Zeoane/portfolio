@@ -29,7 +29,7 @@ export const ALL_PROJECTS: Project[] = [
   },
   {
     key: 'join',
-    name: 'Join Issue Collector',
+    name: 'Join',
     technologies: ['javascript', 'html', 'css', 'rest-api'],
     screenshot: 'img/project-join.webp',
     liveUrl: 'https://join.gabriele-lerch.dev',

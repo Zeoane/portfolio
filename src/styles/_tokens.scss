@@ -17,6 +17,7 @@ $line-height: 1.2;
 
 $content-max-width: 1440px;
 $content-padding-x: 112px;
+$page-gutter: clamp(24px, 7.8vw, $content-padding-x);
 
 $bp-tablet: 1024px;
 $bp-mobile: 600px;
