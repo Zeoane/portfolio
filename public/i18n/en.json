@@ -10,7 +10,8 @@
     "main": "Main navigation"
   },
   "hero": {
-    "role": "FRONTEND DEVELOPER",
+    "role": "SOFTWARE DEVELOPER",
+    "roleFocus": "FRONTEND & AI AUTOMATION",
     "scrollDown": "Scroll down"
   },
   "social": {
@@ -99,8 +100,8 @@
   },
   "contact": {
     "title": "Contact me",
-    "intro1": "Are you looking for reinforcement in Application Support, 2nd-Level Support, or your Frontend team? I look forward to hearing from you.",
-    "intro2": "I am currently looking for a permanent position (remote or hybrid) where I can apply my technical understanding of web technologies, APIs, and structured troubleshooting.",
+    "intro1": "Are you looking for a Junior Developer with a strong foundation in web technologies, APIs, and workflow automation (n8n, AI integrations)?",
+    "intro2": "I am currently looking for a permanent remote or hybrid position where I can build reliable software and smart automations.",
     "letsWork": "Let us work together!",
     "emailLabel": "E-mail",
     "name": "Your name",

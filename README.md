@@ -1,6 +1,6 @@
 # Portfolio – Gabriele Lerch
 
-Persönliche Portfolio-Website als Frontend-Entwicklerin.
+Persönliche Portfolio-Website als Software-Entwicklerin (Frontend & KI-Automatisierung).
 Live: https://gabriele-lerch.dev
 
 ## Technik

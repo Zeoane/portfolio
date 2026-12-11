@@ -10,7 +10,8 @@
     "main": "Hauptnavigation"
   },
   "hero": {
-    "role": "FRONTEND-ENTWICKLERIN",
+    "role": "SOFTWARE-ENTWICKLERIN",
+    "roleFocus": "FRONTEND & KI-AUTOMATISIERUNG",
     "scrollDown": "Nach unten scrollen"
   },
   "social": {
@@ -99,8 +100,8 @@
   },
   "contact": {
     "title": "Kontakt",
-    "intro1": "Suchen Sie Verstärkung im Application Support, 2nd-Level-Support oder für Ihr Frontend-Team? Ich freue mich über Ihre Nachricht.",
-    "intro2": "Aktuell bin ich auf der Suche nach einer Festanstellung (remote oder hybrid), in der ich mein technisches Verständnis für Webtechnologien, Schnittstellen (REST-APIs) und strukturierte Fehleranalyse einbringen kann.",
+    "intro1": "Suchen Sie Verstärkung in der Softwareentwicklung mit Fokus auf Web-Technologien, APIs und Workflow-Automatisierung (n8n, KI-Integrationen)?",
+    "intro2": "Ich suche aktuell eine unbefristete Festanstellung (remote oder hybrid), in der ich zuverlässige Anwendungen und smarte Automatisierungen umsetzen kann.",
     "letsWork": "Ich freue mich über Ihre Nachricht",
     "emailLabel": "E-Mail",
     "name": "Ihr Name",

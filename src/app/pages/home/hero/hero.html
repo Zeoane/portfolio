@@ -16,7 +16,10 @@
     <div class="intro">
       <app-logo class="intro-logo" />
       <h1>Gabriele Lerch</h1>
-      <p class="role">{{ 'hero.role' | translate }}</p>
+      <p class="role">
+        {{ 'hero.role' | translate }}
+        <span class="role-focus">{{ 'hero.roleFocus' | translate }}</span>
+      </p>
       <a href="#why-me" class="scroll-down" [attr.aria-label]="'hero.scrollDown' | translate">
         <img src="icons/arrow-down.svg" alt="" width="38" height="89" />
       </a>
