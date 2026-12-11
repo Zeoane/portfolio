@@ -30,4 +30,6 @@ export const TECH_NAMES: Record<string, string> = {
   python: 'Python',
   django: 'Django',
   drf: 'Django REST Framework',
+  n8n: 'n8n',
+  ai: 'AI / LLM Integration',
 };

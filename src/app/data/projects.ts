@@ -30,7 +30,7 @@ export const ALL_PROJECTS: Project[] = [
   {
     key: 'join',
     name: 'Join',
-    technologies: ['javascript', 'html', 'css', 'rest-api'],
+    technologies: ['javascript', 'html', 'css', 'rest-api', 'n8n', 'ai'],
     screenshot: 'img/project-join.webp',
     liveUrl: 'https://join.gabriele-lerch.dev',
     githubUrl: 'https://github.com/Zeoane/Join-Issue-Collector',
@@ -39,7 +39,7 @@ export const ALL_PROJECTS: Project[] = [
   {
     key: 'cuisine',
     name: 'Code à Cuisine',
-    technologies: ['angular', 'typescript', 'rest-api'],
+    technologies: ['angular', 'typescript', 'rest-api', 'n8n', 'ai'],
     screenshot: 'img/project-cuisine.webp',
     liveUrl: 'https://cuisine.gabriele-lerch.dev',
     githubUrl: 'https://github.com/Zeoane/Code-Cuisine',
