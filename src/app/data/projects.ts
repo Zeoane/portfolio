@@ -61,7 +61,7 @@ export const ALL_PROJECTS: Project[] = [
     screenshot: 'img/project-kanmind.webp',
     liveUrl: '',
     githubUrl: '',
-    show: false,
+    show: true,
     ongoing: true,
   },
 ];
